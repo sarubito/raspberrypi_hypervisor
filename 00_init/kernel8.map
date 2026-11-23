@@ -1,0 +1,82 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000000080000                . = 0x80000
+
+.text           0x0000000000080000      0x2a8
+ *(.text*)
+ .text          0x0000000000080000       0x30 startup.o
+                0x0000000000080000                _start
+ .text          0x0000000000080030        0x0 main.o
+ .text.startup  0x0000000000080030       0x5c main.o
+                0x0000000000080030                main
+ *fill*         0x000000000008008c        0x4 
+ .text          0x0000000000080090       0x14 rpi_lib/rpi_init.o
+                0x0000000000080090                rpi_init
+ *fill*         0x00000000000800a4        0xc 
+ .text          0x00000000000800b0       0x40 rpi_lib/bss/clearbss.o
+                0x00000000000800b0                clearBss
+ .text          0x00000000000800f0      0x1b8 rpi_lib/timer/system_timer.o
+                0x00000000000800f0                system_timer_init
+                0x0000000000080110                get_system_timer
+                0x0000000000080140                delay_microseconds
+                0x00000000000801b0                delay_milliseconds
+                0x0000000000080230                delay_seconds
+
+.iplt           0x00000000000802a8        0x0
+ .iplt          0x00000000000802a8        0x0 startup.o
+
+.rela.dyn       0x00000000000802a8        0x0
+ .rela.iplt     0x00000000000802a8        0x0 startup.o
+ .rela.text     0x00000000000802a8        0x0 startup.o
+                0x00000000000802a8                . = ALIGN (0x8)
+                0x00000000000802a8                __rodata_start = .
+
+.rodata
+ *(.rodata)
+                0x00000000000802a8                . = ALIGN (0x8)
+                0x00000000000802a8                __rodata_end = .
+                0x00000000000802a8                __data_start = .
+
+.data           0x00000000000802a8        0x0
+ *(.data)
+ .data          0x00000000000802a8        0x0 startup.o
+ .data          0x00000000000802a8        0x0 main.o
+ .data          0x00000000000802a8        0x0 rpi_lib/rpi_init.o
+ .data          0x00000000000802a8        0x0 rpi_lib/bss/clearbss.o
+ .data          0x00000000000802a8        0x0 rpi_lib/timer/system_timer.o
+                0x00000000000802a8                __data_end = .
+                0x00000000000802a8                __bss_start = .
+
+.igot.plt       0x00000000000802a8        0x0
+ .igot.plt      0x00000000000802a8        0x0 startup.o
+
+.bss            0x00000000000802a8        0x0
+ *(.bss)
+ .bss           0x00000000000802a8        0x0 startup.o
+ .bss           0x00000000000802a8        0x0 main.o
+ .bss           0x00000000000802a8        0x0 rpi_lib/rpi_init.o
+ .bss           0x00000000000802a8        0x0 rpi_lib/bss/clearbss.o
+ .bss           0x00000000000802a8        0x0 rpi_lib/timer/system_timer.o
+                0x00000000000802a8                . = ALIGN (0x8)
+                0x00000000000802a8                __bss_end = .
+LOAD startup.o
+LOAD main.o
+LOAD rpi_lib/rpi_init.o
+LOAD rpi_lib/bss/clearbss.o
+LOAD rpi_lib/timer/system_timer.o
+LOAD /home/ubuntu/x-tools/aarch64-unknown-elf/lib/gcc/aarch64-unknown-elf/13.2.0/libgcc.a
+OUTPUT(kernel8.elf elf64-littleaarch64)
+LOAD linker stubs
+
+.comment        0x0000000000000000       0x22
+ .comment       0x0000000000000000       0x22 main.o
+                                         0x23 (size before relaxing)
+ .comment       0x0000000000000022       0x23 rpi_lib/rpi_init.o
+ .comment       0x0000000000000022       0x23 rpi_lib/bss/clearbss.o
+ .comment       0x0000000000000022       0x23 rpi_lib/timer/system_timer.o

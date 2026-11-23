@@ -1,0 +1,195 @@
+
+kernel8.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000080000 <_start>:
+   80000:	d53800a0 	mrs	x0, mpidr_el1
+   80004:	92400400 	and	x0, x0, #0x3
+   80008:	b5000100 	cbnz	x0, 80028 <secondary_loop>
+   8000c:	d5034fdf 	msr	daifset, #0xf
+   80010:	d2800000 	mov	x0, #0x0                   	// #0
+   80014:	f2a00100 	movk	x0, #0x8, lsl #16
+   80018:	9100001f 	mov	sp, x0
+   8001c:	94000005 	bl	80030 <main>
+
+0000000000080020 <hang>:
+   80020:	d503205f 	wfe
+   80024:	17ffffff 	b	80020 <hang>
+
+0000000000080028 <secondary_loop>:
+   80028:	d503205f 	wfe
+   8002c:	17ffffff 	b	80028 <secondary_loop>
+
+0000000000080030 <main>:
+   80030:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   80034:	910003fd 	mov	x29, sp
+   80038:	a90153f3 	stp	x19, x20, [sp, #16]
+   8003c:	52a00033 	mov	w19, #0x10000               	// #65536
+   80040:	94000014 	bl	80090 <rpi_init>
+   80044:	d2800080 	mov	x0, #0x4                   	// #4
+   80048:	f2bfc400 	movk	x0, #0xfe20, lsl #16
+   8004c:	b9400001 	ldr	w1, [x0]
+   80050:	aa0003f4 	mov	x20, x0
+   80054:	120b7021 	and	w1, w1, #0xffe3ffff
+   80058:	b9000001 	str	w1, [x0]
+   8005c:	b9400000 	ldr	w0, [x0]
+   80060:	320e0000 	orr	w0, w0, #0x40000
+   80064:	b8018680 	str	w0, [x20], #24
+   80068:	52800c80 	mov	w0, #0x64                  	// #100
+   8006c:	b9000293 	str	w19, [x20]
+   80070:	94000050 	bl	801b0 <delay_milliseconds>
+   80074:	d2800501 	mov	x1, #0x28                  	// #40
+   80078:	f2bfc401 	movk	x1, #0xfe20, lsl #16
+   8007c:	52800c80 	mov	w0, #0x64                  	// #100
+   80080:	b9000033 	str	w19, [x1]
+   80084:	9400004b 	bl	801b0 <delay_milliseconds>
+   80088:	17fffff8 	b	80068 <main+0x38>
+   8008c:	00000000 	udf	#0
+
+0000000000080090 <rpi_init>:
+   80090:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+   80094:	910003fd 	mov	x29, sp
+   80098:	94000006 	bl	800b0 <clearBss>
+   8009c:	a8c17bfd 	ldp	x29, x30, [sp], #16
+   800a0:	14000014 	b	800f0 <system_timer_init>
+	...
+
+00000000000800b0 <clearBss>:
+   800b0:	90000000 	adrp	x0, 80000 <_start>
+   800b4:	910aa000 	add	x0, x0, #0x2a8
+   800b8:	90000001 	adrp	x1, 80000 <_start>
+   800bc:	910aa021 	add	x1, x1, #0x2a8
+   800c0:	eb01001f 	cmp	x0, x1
+   800c4:	54000142 	b.cs	800ec <clearBss+0x3c>  // b.hs, b.nlast
+   800c8:	d1000421 	sub	x1, x1, #0x1
+   800cc:	91002002 	add	x2, x0, #0x8
+   800d0:	cb000021 	sub	x1, x1, x0
+   800d4:	927df021 	and	x1, x1, #0xfffffffffffffff8
+   800d8:	8b020021 	add	x1, x1, x2
+   800dc:	d503201f 	nop
+   800e0:	f800841f 	str	xzr, [x0], #8
+   800e4:	eb01001f 	cmp	x0, x1
+   800e8:	54ffffc1 	b.ne	800e0 <clearBss+0x30>  // b.any
+   800ec:	d65f03c0 	ret
+
+00000000000800f0 <system_timer_init>:
+   800f0:	528001e1 	mov	w1, #0xf                   	// #15
+   800f4:	d2860000 	mov	x0, #0x3000                	// #12288
+   800f8:	f2bfc000 	movk	x0, #0xfe00, lsl #16
+   800fc:	b9000001 	str	w1, [x0]
+   80100:	d65f03c0 	ret
+   80104:	d503201f 	nop
+   80108:	d503201f 	nop
+   8010c:	d503201f 	nop
+
+0000000000080110 <get_system_timer>:
+   80110:	d2860101 	mov	x1, #0x3008                	// #12296
+   80114:	f2bfc001 	movk	x1, #0xfe00, lsl #16
+   80118:	b9400020 	ldr	w0, [x1]
+   8011c:	b85fc022 	ldur	w2, [x1, #-4]
+   80120:	b9400023 	ldr	w3, [x1]
+   80124:	6b00007f 	cmp	w3, w0
+   80128:	54000060 	b.eq	80134 <get_system_timer+0x24>  // b.none
+   8012c:	b9400020 	ldr	w0, [x1]
+   80130:	b85fc022 	ldur	w2, [x1, #-4]
+   80134:	2a0203e2 	mov	w2, w2
+   80138:	aa008040 	orr	x0, x2, x0, lsl #32
+   8013c:	d65f03c0 	ret
+
+0000000000080140 <delay_microseconds>:
+   80140:	d2860102 	mov	x2, #0x3008                	// #12296
+   80144:	f2bfc002 	movk	x2, #0xfe00, lsl #16
+   80148:	b9400044 	ldr	w4, [x2]
+   8014c:	b85fc043 	ldur	w3, [x2, #-4]
+   80150:	b9400041 	ldr	w1, [x2]
+   80154:	6b01009f 	cmp	w4, w1
+   80158:	54000060 	b.eq	80164 <delay_microseconds+0x24>  // b.none
+   8015c:	b9400041 	ldr	w1, [x2]
+   80160:	b85fc043 	ldur	w3, [x2, #-4]
+   80164:	d2860102 	mov	x2, #0x3008                	// #12296
+   80168:	f2bfc002 	movk	x2, #0xfe00, lsl #16
+   8016c:	2a0303e3 	mov	w3, w3
+   80170:	aa018061 	orr	x1, x3, x1, lsl #32
+   80174:	8b204025 	add	x5, x1, w0, uxtw
+   80178:	d2860083 	mov	x3, #0x3004                	// #12292
+   8017c:	f2bfc003 	movk	x3, #0xfe00, lsl #16
+   80180:	b9400044 	ldr	w4, [x2]
+   80184:	b9400061 	ldr	w1, [x3]
+   80188:	b9400040 	ldr	w0, [x2]
+   8018c:	6b00009f 	cmp	w4, w0
+   80190:	54000060 	b.eq	8019c <delay_microseconds+0x5c>  // b.none
+   80194:	b9400040 	ldr	w0, [x2]
+   80198:	b9400061 	ldr	w1, [x3]
+   8019c:	2a0103e1 	mov	w1, w1
+   801a0:	aa008020 	orr	x0, x1, x0, lsl #32
+   801a4:	eb0000bf 	cmp	x5, x0
+   801a8:	54fffe88 	b.hi	80178 <delay_microseconds+0x38>  // b.pmore
+   801ac:	d65f03c0 	ret
+
+00000000000801b0 <delay_milliseconds>:
+   801b0:	d2860102 	mov	x2, #0x3008                	// #12296
+   801b4:	f2bfc002 	movk	x2, #0xfe00, lsl #16
+   801b8:	b9400044 	ldr	w4, [x2]
+   801bc:	b85fc043 	ldur	w3, [x2, #-4]
+   801c0:	b9400041 	ldr	w1, [x2]
+   801c4:	6b01009f 	cmp	w4, w1
+   801c8:	54000060 	b.eq	801d4 <delay_milliseconds+0x24>  // b.none
+   801cc:	b9400041 	ldr	w1, [x2]
+   801d0:	b85fc043 	ldur	w3, [x2, #-4]
+   801d4:	2a0303e3 	mov	w3, w3
+   801d8:	52807d04 	mov	w4, #0x3e8                 	// #1000
+   801dc:	aa018061 	orr	x1, x3, x1, lsl #32
+   801e0:	d2860102 	mov	x2, #0x3008                	// #12296
+   801e4:	f2bfc002 	movk	x2, #0xfe00, lsl #16
+   801e8:	9ba40405 	umaddl	x5, w0, w4, x1
+   801ec:	d503201f 	nop
+   801f0:	d2860083 	mov	x3, #0x3004                	// #12292
+   801f4:	f2bfc003 	movk	x3, #0xfe00, lsl #16
+   801f8:	b9400044 	ldr	w4, [x2]
+   801fc:	b9400061 	ldr	w1, [x3]
+   80200:	b9400040 	ldr	w0, [x2]
+   80204:	6b00009f 	cmp	w4, w0
+   80208:	54000060 	b.eq	80214 <delay_milliseconds+0x64>  // b.none
+   8020c:	b9400040 	ldr	w0, [x2]
+   80210:	b9400061 	ldr	w1, [x3]
+   80214:	2a0103e1 	mov	w1, w1
+   80218:	aa008020 	orr	x0, x1, x0, lsl #32
+   8021c:	eb0000bf 	cmp	x5, x0
+   80220:	54fffe88 	b.hi	801f0 <delay_milliseconds+0x40>  // b.pmore
+   80224:	d65f03c0 	ret
+   80228:	d503201f 	nop
+   8022c:	d503201f 	nop
+
+0000000000080230 <delay_seconds>:
+   80230:	d2860102 	mov	x2, #0x3008                	// #12296
+   80234:	f2bfc002 	movk	x2, #0xfe00, lsl #16
+   80238:	b9400044 	ldr	w4, [x2]
+   8023c:	b85fc043 	ldur	w3, [x2, #-4]
+   80240:	b9400041 	ldr	w1, [x2]
+   80244:	6b01009f 	cmp	w4, w1
+   80248:	54000060 	b.eq	80254 <delay_seconds+0x24>  // b.none
+   8024c:	b9400041 	ldr	w1, [x2]
+   80250:	b85fc043 	ldur	w3, [x2, #-4]
+   80254:	2a0303e3 	mov	w3, w3
+   80258:	52884804 	mov	w4, #0x4240                	// #16960
+   8025c:	72a001e4 	movk	w4, #0xf, lsl #16
+   80260:	aa018061 	orr	x1, x3, x1, lsl #32
+   80264:	d2860102 	mov	x2, #0x3008                	// #12296
+   80268:	f2bfc002 	movk	x2, #0xfe00, lsl #16
+   8026c:	9ba40405 	umaddl	x5, w0, w4, x1
+   80270:	d2860083 	mov	x3, #0x3004                	// #12292
+   80274:	f2bfc003 	movk	x3, #0xfe00, lsl #16
+   80278:	b9400044 	ldr	w4, [x2]
+   8027c:	b9400061 	ldr	w1, [x3]
+   80280:	b9400040 	ldr	w0, [x2]
+   80284:	6b00009f 	cmp	w4, w0
+   80288:	54000060 	b.eq	80294 <delay_seconds+0x64>  // b.none
+   8028c:	b9400040 	ldr	w0, [x2]
+   80290:	b9400061 	ldr	w1, [x3]
+   80294:	2a0103e1 	mov	w1, w1
+   80298:	aa008020 	orr	x0, x1, x0, lsl #32
+   8029c:	eb0000bf 	cmp	x5, x0
+   802a0:	54fffe88 	b.hi	80270 <delay_seconds+0x40>  // b.pmore
+   802a4:	d65f03c0 	ret
