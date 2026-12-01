@@ -8,68 +8,84 @@ Linker script and memory map
 
                 0x0000000000080000                . = 0x80000
 
-.text           0x0000000000080000      0x2a8
+.text           0x0000000000080000      0x49c
  *(.text*)
  .text          0x0000000000080000       0x30 startup.o
                 0x0000000000080000                _start
  .text          0x0000000000080030        0x0 main.o
- .text.startup  0x0000000000080030       0x5c main.o
+ .text.startup  0x0000000000080030       0x44 main.o
                 0x0000000000080030                main
- *fill*         0x000000000008008c        0x4 
- .text          0x0000000000080090       0x14 rpi_lib/rpi_init.o
-                0x0000000000080090                rpi_init
- *fill*         0x00000000000800a4        0xc 
- .text          0x00000000000800b0       0x40 rpi_lib/bss/clearbss.o
-                0x00000000000800b0                clearBss
- .text          0x00000000000800f0      0x1b8 rpi_lib/timer/system_timer.o
-                0x00000000000800f0                system_timer_init
-                0x0000000000080110                get_system_timer
-                0x0000000000080140                delay_microseconds
-                0x00000000000801b0                delay_milliseconds
-                0x0000000000080230                delay_seconds
+ *fill*         0x0000000000080074        0xc 
+ .text          0x0000000000080080       0x14 rpi_lib/rpi_init.o
+                0x0000000000080080                rpi_init
+ *fill*         0x0000000000080094        0xc 
+ .text          0x00000000000800a0       0x40 rpi_lib/bss/clearbss.o
+                0x00000000000800a0                clearBss
+ .text          0x00000000000800e0      0x1b8 rpi_lib/timer/system_timer.o
+                0x00000000000800e0                system_timer_init
+                0x0000000000080100                get_system_timer
+                0x0000000000080130                delay_microseconds
+                0x00000000000801a0                delay_milliseconds
+                0x0000000000080220                delay_seconds
+ *fill*         0x0000000000080298        0x8 
+ .text          0x00000000000802a0      0x1fc rpi_lib/gpio/gpio.o
+                0x00000000000802a0                gpio_set_mode
+                0x0000000000080300                gpio_write
+                0x0000000000080340                gpio_read
+                0x0000000000080370                digital_out_init
+                0x00000000000803d0                digital_out_write
+                0x0000000000080410                digital_in_init
+                0x0000000000080470                digital_in_read
+ .text          0x000000000008049c        0x0 rpi_lib/base/custom_types.o
 
-.iplt           0x00000000000802a8        0x0
- .iplt          0x00000000000802a8        0x0 startup.o
+.iplt           0x000000000008049c        0x0
+ .iplt          0x000000000008049c        0x0 startup.o
 
-.rela.dyn       0x00000000000802a8        0x0
- .rela.iplt     0x00000000000802a8        0x0 startup.o
- .rela.text     0x00000000000802a8        0x0 startup.o
-                0x00000000000802a8                . = ALIGN (0x8)
-                0x00000000000802a8                __rodata_start = .
+.rela.dyn       0x00000000000804a0        0x0
+ .rela.iplt     0x00000000000804a0        0x0 startup.o
+ .rela.text     0x00000000000804a0        0x0 startup.o
+                0x00000000000804a0                . = ALIGN (0x8)
+                0x00000000000804a0                __rodata_start = .
 
 .rodata
  *(.rodata)
-                0x00000000000802a8                . = ALIGN (0x8)
-                0x00000000000802a8                __rodata_end = .
-                0x00000000000802a8                __data_start = .
+                0x00000000000804a0                . = ALIGN (0x8)
+                0x00000000000804a0                __rodata_end = .
+                0x00000000000804a0                __data_start = .
 
-.data           0x00000000000802a8        0x0
+.data           0x00000000000804a0        0x0
  *(.data)
- .data          0x00000000000802a8        0x0 startup.o
- .data          0x00000000000802a8        0x0 main.o
- .data          0x00000000000802a8        0x0 rpi_lib/rpi_init.o
- .data          0x00000000000802a8        0x0 rpi_lib/bss/clearbss.o
- .data          0x00000000000802a8        0x0 rpi_lib/timer/system_timer.o
-                0x00000000000802a8                __data_end = .
-                0x00000000000802a8                __bss_start = .
+ .data          0x00000000000804a0        0x0 startup.o
+ .data          0x00000000000804a0        0x0 main.o
+ .data          0x00000000000804a0        0x0 rpi_lib/rpi_init.o
+ .data          0x00000000000804a0        0x0 rpi_lib/bss/clearbss.o
+ .data          0x00000000000804a0        0x0 rpi_lib/timer/system_timer.o
+ .data          0x00000000000804a0        0x0 rpi_lib/gpio/gpio.o
+ .data          0x00000000000804a0        0x0 rpi_lib/base/custom_types.o
+                0x00000000000804a0                __data_end = .
+                0x00000000000804a0                __bss_start = .
 
-.igot.plt       0x00000000000802a8        0x0
- .igot.plt      0x00000000000802a8        0x0 startup.o
+.igot.plt       0x00000000000804a0        0x0
+ .igot.plt      0x00000000000804a0        0x0 startup.o
 
-.bss            0x00000000000802a8        0x0
+.bss            0x00000000000804a0        0x0
  *(.bss)
- .bss           0x00000000000802a8        0x0 startup.o
- .bss           0x00000000000802a8        0x0 main.o
- .bss           0x00000000000802a8        0x0 rpi_lib/rpi_init.o
- .bss           0x00000000000802a8        0x0 rpi_lib/bss/clearbss.o
- .bss           0x00000000000802a8        0x0 rpi_lib/timer/system_timer.o
-                0x00000000000802a8                . = ALIGN (0x8)
-                0x00000000000802a8                __bss_end = .
+ .bss           0x00000000000804a0        0x0 startup.o
+ .bss           0x00000000000804a0        0x0 main.o
+ .bss           0x00000000000804a0        0x0 rpi_lib/rpi_init.o
+ .bss           0x00000000000804a0        0x0 rpi_lib/bss/clearbss.o
+ .bss           0x00000000000804a0        0x0 rpi_lib/timer/system_timer.o
+ .bss           0x00000000000804a0        0x0 rpi_lib/gpio/gpio.o
+ .bss           0x00000000000804a0        0x0 rpi_lib/base/custom_types.o
+                0x00000000000804a0                . = ALIGN (0x8)
+                0x00000000000804a0                __bss_end = .
 LOAD startup.o
 LOAD main.o
 LOAD rpi_lib/rpi_init.o
 LOAD rpi_lib/bss/clearbss.o
 LOAD rpi_lib/timer/system_timer.o
+LOAD rpi_lib/gpio/gpio.o
+LOAD rpi_lib/base/custom_types.o
 LOAD /home/ubuntu/x-tools/aarch64-unknown-elf/lib/gcc/aarch64-unknown-elf/13.2.0/libgcc.a
 OUTPUT(kernel8.elf elf64-littleaarch64)
 LOAD linker stubs
@@ -80,3 +96,5 @@ LOAD linker stubs
  .comment       0x0000000000000022       0x23 rpi_lib/rpi_init.o
  .comment       0x0000000000000022       0x23 rpi_lib/bss/clearbss.o
  .comment       0x0000000000000022       0x23 rpi_lib/timer/system_timer.o
+ .comment       0x0000000000000022       0x23 rpi_lib/gpio/gpio.o
+ .comment       0x0000000000000022       0x23 rpi_lib/base/custom_types.o

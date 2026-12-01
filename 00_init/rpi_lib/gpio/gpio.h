@@ -1,7 +1,10 @@
-#ifndef GPIO_OUT_H
-#define GPIO_OUT_H
+#ifndef GPIO_H
+#define GPIO_H
 
-#define GPIO_REGISTER_BASE 0xFE200000
+#include "../base/custom_types.h"
+
+// ULLは64bit L=32bit
+#define GPIO_REGISTER_BASE 0xFE200000ULL
 
 // GPIOのレジスタのアドレスを定義
 
@@ -47,5 +50,36 @@
 #define GPIO_PUP_PDN_CNTRL_REG2 (GPIO_REGISTER_BASE + 0xEC)
 #define GPIO_PUP_PDN_CNTRL_REG3 (GPIO_REGISTER_BASE + 0xF0)
 
+typedef enum {
+    GPIO_MODE_INPUT = 0x00,
+    GPIO_MODE_OUTPUT = 0x01,
+    GPIO_MODE_ALT0 = 0x04,
+    GPIO_MODE_ALT1 = 0x05,
+    GPIO_MODE_ALT2 = 0x06,
+    GPIO_MODE_ALT3 = 0x07,
+    GPIO_MODE_ALT4 = 0x03,
+    GPIO_MODE_ALT5 = 0x02,
+} GpioMode;
 
-#endif
+
+typedef struct
+{
+    uint8_t pin;
+} DigitalOut;
+
+typedef struct {
+    uint8_t pin;
+} DigitalIn;
+
+void gpio_set_mode(uint8_t pin, GpioMode mode);
+void gpio_write(uint8_t pin, int value);
+int gpio_read(uint8_t pin);
+
+DigitalOut digital_out_init(uint8_t pin);
+void digital_out_write(DigitalOut *out, int value);
+
+DigitalIn digital_in_init(uint8_t pin);
+int digital_in_read(DigitalIn *in);
+
+
+#endif // GPIO_H

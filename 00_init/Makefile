@@ -20,7 +20,9 @@ STARTUP = startup.o
 CSRCS   = main.c \
 		  rpi_lib/rpi_init.c \
           rpi_lib/bss/clearbss.c \
-          rpi_lib/timer/system_timer.c
+          rpi_lib/timer/system_timer.c \
+		  rpi_lib/gpio/gpio.c \
+		  rpi_lib/base/custom_types.c
 
 # オブジェクトファイルリスト
 COBJS   = $(CSRCS:.c=.o)
@@ -79,6 +81,12 @@ rpi_lib/bss/clearbss.o: rpi_lib/bss/clearbss.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 rpi_lib/timer/system_timer.o: rpi_lib/timer/system_timer.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+rpi_lib/gpio/gpio.o: rpi_lib/gpio/gpio.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+rpi_lib/base/custom_types.o: rpi_lib/base/custom_types.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # クリーンアップ
