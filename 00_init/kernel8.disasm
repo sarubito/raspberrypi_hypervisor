@@ -191,28 +191,28 @@ Disassembly of section .text:
 
 00000000000802a0 <gpio_set_mode>:
    802a0:	12001c00 	and	w0, w0, #0xff
-   802a4:	529999a2 	mov	w2, #0xcccd                	// #52429
-   802a8:	72b99982 	movk	w2, #0xcccc, lsl #16
-   802ac:	52bfc403 	mov	w3, #0xfe200000            	// #-31457280
-   802b0:	528000e4 	mov	w4, #0x7                   	// #7
-   802b4:	9ba27c02 	umull	x2, w0, w2
-   802b8:	d363fc42 	lsr	x2, x2, #35
-   802bc:	0b020863 	add	w3, w3, w2, lsl #2
-   802c0:	0b020842 	add	w2, w2, w2, lsl #2
-   802c4:	b9400065 	ldr	w5, [x3]
-   802c8:	4b020402 	sub	w2, w0, w2, lsl #1
-   802cc:	531f1c40 	ubfiz	w0, w2, #1, #8
-   802d0:	0b220002 	add	w2, w0, w2, uxtb
-   802d4:	1ac22084 	lsl	w4, w4, w2
-   802d8:	1ac22021 	lsl	w1, w1, w2
-   802dc:	0a2400a4 	bic	w4, w5, w4
-   802e0:	b9000064 	str	w4, [x3]
-   802e4:	b9400060 	ldr	w0, [x3]
-   802e8:	2a000021 	orr	w1, w1, w0
-   802ec:	b9000061 	str	w1, [x3]
-   802f0:	d65f03c0 	ret
-   802f4:	d503201f 	nop
-   802f8:	d503201f 	nop
+   802a4:	7100e41f 	cmp	w0, #0x39
+   802a8:	54000288 	b.hi	802f8 <gpio_set_mode+0x58>  // b.pmore
+   802ac:	529999a2 	mov	w2, #0xcccd                	// #52429
+   802b0:	72b99982 	movk	w2, #0xcccc, lsl #16
+   802b4:	52bfc403 	mov	w3, #0xfe200000            	// #-31457280
+   802b8:	528000e4 	mov	w4, #0x7                   	// #7
+   802bc:	9ba27c02 	umull	x2, w0, w2
+   802c0:	d363fc42 	lsr	x2, x2, #35
+   802c4:	0b020863 	add	w3, w3, w2, lsl #2
+   802c8:	0b020842 	add	w2, w2, w2, lsl #2
+   802cc:	b9400065 	ldr	w5, [x3]
+   802d0:	4b020402 	sub	w2, w0, w2, lsl #1
+   802d4:	531f1c40 	ubfiz	w0, w2, #1, #8
+   802d8:	0b220002 	add	w2, w0, w2, uxtb
+   802dc:	1ac22084 	lsl	w4, w4, w2
+   802e0:	1ac22021 	lsl	w1, w1, w2
+   802e4:	0a2400a4 	bic	w4, w5, w4
+   802e8:	b9000064 	str	w4, [x3]
+   802ec:	b9400060 	ldr	w0, [x3]
+   802f0:	2a000021 	orr	w1, w1, w0
+   802f4:	b9000061 	str	w1, [x3]
+   802f8:	d65f03c0 	ret
    802fc:	d503201f 	nop
 
 0000000000080300 <gpio_write>:
@@ -248,30 +248,30 @@ Disassembly of section .text:
    8036c:	d503201f 	nop
 
 0000000000080370 <digital_out_init>:
-   80370:	12001c05 	and	w5, w0, #0xff
-   80374:	529999a1 	mov	w1, #0xcccd                	// #52429
-   80378:	72b99981 	movk	w1, #0xcccc, lsl #16
-   8037c:	52bfc402 	mov	w2, #0xfe200000            	// #-31457280
-   80380:	528000e4 	mov	w4, #0x7                   	// #7
-   80384:	52800023 	mov	w3, #0x1                   	// #1
-   80388:	9ba17ca1 	umull	x1, w5, w1
-   8038c:	2a0503e0 	mov	w0, w5
-   80390:	d363fc21 	lsr	x1, x1, #35
-   80394:	0b010842 	add	w2, w2, w1, lsl #2
-   80398:	0b010821 	add	w1, w1, w1, lsl #2
-   8039c:	b9400046 	ldr	w6, [x2]
-   803a0:	4b0104a1 	sub	w1, w5, w1, lsl #1
-   803a4:	531f1c25 	ubfiz	w5, w1, #1, #8
-   803a8:	0b2100a1 	add	w1, w5, w1, uxtb
-   803ac:	1ac12084 	lsl	w4, w4, w1
-   803b0:	1ac12061 	lsl	w1, w3, w1
-   803b4:	0a2400c3 	bic	w3, w6, w4
-   803b8:	b9000043 	str	w3, [x2]
-   803bc:	b9400043 	ldr	w3, [x2]
-   803c0:	2a030021 	orr	w1, w1, w3
-   803c4:	b9000041 	str	w1, [x2]
-   803c8:	d65f03c0 	ret
-   803cc:	d503201f 	nop
+   80370:	12001c00 	and	w0, w0, #0xff
+   80374:	7100e41f 	cmp	w0, #0x39
+   80378:	540002a8 	b.hi	803cc <digital_out_init+0x5c>  // b.pmore
+   8037c:	529999a1 	mov	w1, #0xcccd                	// #52429
+   80380:	72b99981 	movk	w1, #0xcccc, lsl #16
+   80384:	52bfc402 	mov	w2, #0xfe200000            	// #-31457280
+   80388:	528000e4 	mov	w4, #0x7                   	// #7
+   8038c:	9ba17c01 	umull	x1, w0, w1
+   80390:	52800023 	mov	w3, #0x1                   	// #1
+   80394:	d363fc21 	lsr	x1, x1, #35
+   80398:	0b010842 	add	w2, w2, w1, lsl #2
+   8039c:	0b010821 	add	w1, w1, w1, lsl #2
+   803a0:	b9400045 	ldr	w5, [x2]
+   803a4:	4b010401 	sub	w1, w0, w1, lsl #1
+   803a8:	531f1c26 	ubfiz	w6, w1, #1, #8
+   803ac:	0b2100c1 	add	w1, w6, w1, uxtb
+   803b0:	1ac12084 	lsl	w4, w4, w1
+   803b4:	1ac12061 	lsl	w1, w3, w1
+   803b8:	0a2400a3 	bic	w3, w5, w4
+   803bc:	b9000043 	str	w3, [x2]
+   803c0:	b9400043 	ldr	w3, [x2]
+   803c4:	2a030021 	orr	w1, w1, w3
+   803c8:	b9000041 	str	w1, [x2]
+   803cc:	d65f03c0 	ret
 
 00000000000803d0 <digital_out_write>:
    803d0:	39400003 	ldrb	w3, [x0]
@@ -292,28 +292,28 @@ Disassembly of section .text:
    8040c:	d503201f 	nop
 
 0000000000080410 <digital_in_init>:
-   80410:	12001c04 	and	w4, w0, #0xff
-   80414:	529999a1 	mov	w1, #0xcccd                	// #52429
-   80418:	72b99981 	movk	w1, #0xcccc, lsl #16
-   8041c:	52bfc405 	mov	w5, #0xfe200000            	// #-31457280
-   80420:	528000e3 	mov	w3, #0x7                   	// #7
-   80424:	2a0403e0 	mov	w0, w4
-   80428:	9ba17c81 	umull	x1, w4, w1
-   8042c:	d363fc22 	lsr	x2, x1, #35
-   80430:	aa0203e1 	mov	x1, x2
-   80434:	0b0208a2 	add	w2, w5, w2, lsl #2
-   80438:	0b010821 	add	w1, w1, w1, lsl #2
-   8043c:	b9400045 	ldr	w5, [x2]
-   80440:	4b010481 	sub	w1, w4, w1, lsl #1
-   80444:	531f1c24 	ubfiz	w4, w1, #1, #8
-   80448:	0b210081 	add	w1, w4, w1, uxtb
-   8044c:	1ac12061 	lsl	w1, w3, w1
-   80450:	0a2100a1 	bic	w1, w5, w1
-   80454:	b9000041 	str	w1, [x2]
-   80458:	b9400041 	ldr	w1, [x2]
-   8045c:	b9000041 	str	w1, [x2]
-   80460:	d65f03c0 	ret
-   80464:	d503201f 	nop
+   80410:	12001c00 	and	w0, w0, #0xff
+   80414:	7100e41f 	cmp	w0, #0x39
+   80418:	54000268 	b.hi	80464 <digital_in_init+0x54>  // b.pmore
+   8041c:	529999a1 	mov	w1, #0xcccd                	// #52429
+   80420:	72b99981 	movk	w1, #0xcccc, lsl #16
+   80424:	52bfc404 	mov	w4, #0xfe200000            	// #-31457280
+   80428:	528000e3 	mov	w3, #0x7                   	// #7
+   8042c:	9ba17c01 	umull	x1, w0, w1
+   80430:	d363fc22 	lsr	x2, x1, #35
+   80434:	aa0203e1 	mov	x1, x2
+   80438:	0b020882 	add	w2, w4, w2, lsl #2
+   8043c:	0b010821 	add	w1, w1, w1, lsl #2
+   80440:	b9400044 	ldr	w4, [x2]
+   80444:	4b010401 	sub	w1, w0, w1, lsl #1
+   80448:	531f1c25 	ubfiz	w5, w1, #1, #8
+   8044c:	0b2100a1 	add	w1, w5, w1, uxtb
+   80450:	1ac12061 	lsl	w1, w3, w1
+   80454:	0a210081 	bic	w1, w4, w1
+   80458:	b9000041 	str	w1, [x2]
+   8045c:	b9400041 	ldr	w1, [x2]
+   80460:	b9000041 	str	w1, [x2]
+   80464:	d65f03c0 	ret
    80468:	d503201f 	nop
    8046c:	d503201f 	nop
 

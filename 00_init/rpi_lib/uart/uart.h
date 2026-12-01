@@ -6,7 +6,7 @@
 #define UART_REGISTER_BASE 0xFE201000ULL
 
 
-void uart_init();
+bool uart_init();
 void uart_send(char c);
 char uart_receive(void);
 

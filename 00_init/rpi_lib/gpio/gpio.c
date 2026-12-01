@@ -1,6 +1,12 @@
 #include "gpio.h"
 
 void gpio_set_mode(uint8_t pin, GpioMode mode) {
+    if(pin > 57) {
+        // 無効なピン番号の場合は何もしない
+        // return; は、関数の実行を終了し、呼び出し元に制御を戻すためのキーワード
+        return;
+    }
+    
     /*GPFSELレジスタのアドレスを計算
     例：GPIO16の場合、
     reg_index = 16 / 10 = 1
